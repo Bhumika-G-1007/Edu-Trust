@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Backgrounds */
+  --bg-app: #F4F0E6;
+  --bg-sidebar: #ECE6D8;
+  --bg-sidebar-hover: #E3DCCB;
+  
+  /* Surfaces */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #EDE7D8;
+  --surface-elevated: #FFFFFF;
+  --surface-highlight: #E5DFD1;
+  --surface-border: #E2DBD0;
+  --surface-border-subtle: #EBE5DB;
+  
+  /* Brand Accent & Action */
+  --brand-olive: #687052;
+  --brand-olive-hover: #575E44;
+  --brand-olive-subtle: #F0F2EB;
+  --brand-gold: #A9A66A;
+  --brand-gold-subtle: #FAF8F0;
+  
+  /* Typography */
+  --text-primary: #302821;
+  --text-secondary: #6C685E;
+  --text-muted: #948F85;
+  --text-inverse: #FBF9F5;
+  
+  /* Verification / Status */
+  --status-verified: #2E6B4F;
+  --status-verified-bg: #EBF5F0;
+  --status-verified-border: #BCE3D1;
+  --status-unconfirmed: #A86324;
+  --status-unconfirmed-bg: #FDF5EB;
+  --status-unconfirmed-border: #F5DEC2;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(48, 40, 33, 0.04), 0 1px 1px rgba(48, 40, 33, 0.02);
+  --shadow-md: 0 4px 12px rgba(48, 40, 33, 0.06), 0 1px 3px rgba(48, 40, 33, 0.04);
+  --shadow-lg: 0 12px 28px rgba(48, 40, 33, 0.09), 0 4px 8px rgba(48, 40, 33, 0.04);
+}
+
+[data-theme="dark"],
+.dark {
+  /* Core Backgrounds */
+  --bg-app: #171814;
+  --bg-sidebar: #131410;
+  --bg-sidebar-hover: #1E211B;
+  
+  /* Surfaces */
+  --surface-primary: #1E211B;
+  --surface-secondary: #252820;
+  --surface-elevated: #2C3027;
+  --surface-highlight: #353A2F;
+  --surface-border: #32372C;
+  --surface-border-subtle: #262A22;
+  
+  /* Brand Accent & Action */
+  --brand-olive: #8E9970;
+  --brand-olive-hover: #A0AC80;
+  --brand-olive-subtle: #242920;
+  --brand-gold: #B6B274;
+  --brand-gold-subtle: #2C2B1D;
+  
+  /* Typography */
+  --text-primary: #ECE7DB;
+  --text-secondary: #B0ADA4;
+  --text-muted: #7E7C73;
+  --text-inverse: #171814;
+  
+  /* Verification / Status */
+  --status-verified: #4E9A74;
+  --status-verified-bg: rgba(78, 154, 116, 0.14);
+  --status-verified-border: rgba(78, 154, 116, 0.35);
+  --status-unconfirmed: #D18E46;
+  --status-unconfirmed-bg: rgba(209, 142, 70, 0.14);
+  --status-unconfirmed-border: rgba(209, 142, 70, 0.35);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+@theme inline {
+  --color-bg-app: var(--bg-app);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-border: var(--surface-border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-brand-olive: var(--brand-olive);
+  --color-brand-gold: var(--brand-gold);
+  --color-status-verified: var(--status-verified);
+  --color-status-unconfirmed: var(--status-unconfirmed);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-highlight);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-olive);
+}
+
+/* Subtle glass/tint effect */
+.glass-panel {
+  background: var(--surface-primary);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Highlighting animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+/* Editorial badge indicator */
+.badge-verified {
+  background-color: var(--status-verified-bg);
+  color: var(--status-verified);
+  border: 1px solid var(--status-verified-border);
+}
+
+.badge-unconfirmed {
+  background-color: var(--status-unconfirmed-bg);
+  color: var(--status-unconfirmed);
+  border: 1px solid var(--status-unconfirmed-border);
+}

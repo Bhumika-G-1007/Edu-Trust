@@ -7,7 +7,7 @@ python-jose[cryptography]==3.3.0
 PyMuPDF==1.24.14
 sentence-transformers==3.3.1
 chromadb==0.5.23
-google-generativeai==0.8.3
+google-genai>=1.0.0
 python-dotenv==1.0.1
 pydantic==2.10.0
 pydantic-settings==2.6.1
